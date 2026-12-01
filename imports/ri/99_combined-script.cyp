@@ -2290,17 +2290,17 @@ CALL (v) {
 } IN TRANSACTIONS OF 1 ROW;
 
 
-// [STEP F01] Set missing Annotation UUIDs
+// [STEP F01] Set missing UUIDs on all nodes
 :auto
-MATCH (annotation:Annotation)
-WHERE annotation.uuid IS NULL
-   OR trim(toString(annotation.uuid)) = ''
+MATCH (node)
+WHERE node.uuid IS NULL
+   OR trim(toString(node.uuid)) = ''
 
-CALL (annotation) {
-  SET annotation.uuid = randomUUID()
+CALL (node) {
+  SET node.uuid = randomUUID()
 } IN TRANSACTIONS OF 1000 ROWS
 
-RETURN count(*) AS updatedAnnotations;
+RETURN count(*) AS updatedNodes;
 
 
 // [STEP F02] Set missing Collection labels
