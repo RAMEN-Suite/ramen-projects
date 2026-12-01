@@ -33,11 +33,13 @@ CALL (a) {
     a, 
     toInteger(a.startIndex) AS s, 
     toInteger(a.endIndex) AS e
+  WHERE s IS NOT NULL AND e IS NOT NULL
   SET a.selector = '{"type":"TextPositionSelector","start":' + toString(s) + ',"end":' + toString(e) + '}'
   REMOVE a.startIndex, a.endIndex
 } IN TRANSACTIONS OF 10000 ROWS;
 
 // [STEP F03b] Check: Any remaining Annotations with startIndex/endIndex? Should be 0.
+// Anything left here could not be converted and still has its original values.
 :auto
 MATCH (a:Annotation)
 WHERE a.startIndex IS NOT NULL OR a.endIndex IS NOT NULL
