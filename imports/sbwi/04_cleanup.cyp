@@ -110,3 +110,27 @@ CALL (a) {
 MATCH (a:Annotation)
 WHERE a.startIndex IS NOT NULL OR a.endIndex IS NOT NULL
 RETURN count(a) AS remainingWithIndices;
+
+// [STEP F06a] Convert Date properties to date strings (yyyy-mm-dd)
+:auto
+MATCH (node)
+WITH
+  node,
+  [key IN keys(node) WHERE valueType(node[key]) IN ['DATE', 'DATE NOT NULL']] AS dateKeys
+WHERE size(dateKeys) > 0
+
+CALL (node, dateKeys) {
+  FOREACH (key IN dateKeys |
+    SET node[key] = toString(node[key])
+  )
+} IN TRANSACTIONS OF 1000 ROWS
+
+RETURN count(*) AS updatedNodes;
+
+// [STEP F06b] Check: Any remaining Date properties? Should be 0.
+:auto
+MATCH (node)
+UNWIND keys(node) AS key
+WITH node, key
+WHERE valueType(node[key]) IN ['DATE', 'DATE NOT NULL']
+RETURN count(*) AS remainingDateProperties;
