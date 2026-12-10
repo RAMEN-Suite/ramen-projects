@@ -5615,11 +5615,11 @@
         "attributes": {
           "29mWGFQ2QLcOI3RO:KqF7FbkPbkpXDRmk": {
             "name": "department",
-            "visible": false
+            "hidden": true
           },
           "29mWGFQ2QLcOI3RO:lyMo0PT4pVJmrYlB": {
             "name": "volume",
-            "visible": false
+            "hidden": true
           }
         }
       },
@@ -5696,7 +5696,7 @@
         "attributes": {
           "lW611f30a2ky4276g3l8N:8c3cef32d4648158": {
             "name": "label",
-            "visible": false
+            "hidden": true
           }
         }
       }
@@ -5704,165 +5704,152 @@
     "annotations": {
       "29mWGFQ2QLcOI3RO:Rzm3rR1KS3m3izt8": {
         "name": "next",
-        "group": "other",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range"
+          }
         }
       },
       "29mWGFQ2QLcOI3RO:ORJCpkp9UhhdHxRb": {
         "name": "ri:placeOfIssue",
-        "group": "none",
-        "controls": {},
-        "editing": {
-          "extent": "range"
+        "editors": {
+          "text": {
+            "extent": "range"
+          }
         }
       },
       "29mWGFQ2QLcOI3RO:0YTNxG0Xl36FoKqN": {
-        "name": "p",
-        "group": "structure",
-        "controls": {}
+        "name": "p"
       },
       "29mWGFQ2QLcOI3RO:UltuQiFE0pDzZgU1": {
-        "name": "head",
-        "group": "structure",
-        "controls": {}
+        "name": "head"
       },
       "29mWGFQ2QLcOI3RO:Almjz9DastabkbUz": {
-        "name": "lb",
-        "group": "structure",
-        "controls": {}
+        "name": "lb"
       },
       "29mWGFQ2QLcOI3RO:UrSRZWXw3TCAzhWZ": {
-        "name": "table",
-        "group": "structure",
-        "controls": {}
+        "name": "table"
       },
       "29mWGFQ2QLcOI3RO:TYKeaAs4f3zPpov4": {
         "name": "row",
-        "group": "structure",
-        "controls": {},
         "attributes": {
           "29mWGFQ2QLcOI3RO:rblB3GG3BgBIaZBz": {
-            "name": "rows",
-            "editable": false
+            "name": "rows"
           },
           "29mWGFQ2QLcOI3RO:TTPPGBlfa9UjI9qt": {
-            "name": "cols",
-            "editable": false
+            "name": "cols"
           },
           "29mWGFQ2QLcOI3RO:adkABufwb0vYX5qP": {
-            "name": "role",
-            "editable": false
+            "name": "role"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:sM9tyv3mq2Ih0j4K": {
         "name": "cell",
-        "group": "structure",
-        "controls": {},
         "attributes": {
           "29mWGFQ2QLcOI3RO:Q995fx2QgQKbCF8M": {
-            "name": "role",
-            "editable": false
+            "name": "role"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:HUftS1DMcHecxa8T": {
-        "name": "list",
-        "group": "structure",
-        "controls": {}
+        "name": "list"
       },
       "29mWGFQ2QLcOI3RO:Up9EkRVUkNjYTcWE": {
-        "name": "item",
-        "group": "structure",
-        "controls": {}
+        "name": "item"
       },
       "29mWGFQ2QLcOI3RO:nI62BaMCoLO1XQbz": {
         "name": "em",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "fontStyle": "italic"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/atag-editor/refs/heads/main/client/public/icons/emphasised.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "fontStyle": "italic"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:l32NGjHmrZl9hwIH": {
         "name": "strong",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "fontWeight": "bold"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/bold.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "fontWeight": "bold"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:h2bmN473Ro7lY6W0": {
         "name": "smallcaps",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "fontVariant": "small-caps"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/smallcaps.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "fontVariant": "small-caps"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:Yh8vmfPl5LMDggK9": {
         "name": "sup",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "verticalAlign": "super",
+                "fontSize": "80%"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/atag-editor/refs/heads/main/client/public/icons/nonLinear.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "verticalAlign": "super",
-            "fontSize": "80%"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:wjPclrRaQL9NWc0S": {
         "name": "spaced",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range"
+          }
         },
         "appearance": {
           "icon": {
@@ -5874,131 +5861,143 @@
       "29mWGFQ2QLcOI3RO:kLURDVC5aXyyLw5U": {
         "name": "link",
         "group": "edition",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "color": "hsl(200, 88%, 43%)"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "lucide",
             "name": "link"
-          },
-          "highlight": {
-            "kind": "properties",
-            "color": "hsl(200, 88%, 43%)"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:3DJj0nBzI7MluKJM": {
         "name": "commentary",
         "group": "project",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "backgroundColor": "#e3dbcc99"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/atag-editor/refs/heads/main/client/public/icons/commentary.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "backgroundColor": "#e3dbcc99"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:TkQEM3WyTLiv4W3G": {
         "name": "place",
         "group": "entities",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "textDecorationLine": "underline",
+                "textDecorationColor": "hsl(212, 93%, 54%)",
+                "textDecorationThickness": "2px"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/map-pin-3-line.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "textDecorationLine": "underline",
-            "textDecorationColor": "hsl(212, 93%, 54%)",
-            "textDecorationThickness": "2px"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:Bj4ywOpnOp5YThWK": {
         "name": "thing",
         "group": "entities",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "textDecorationLine": "underline",
+                "textDecorationColor": "hsl(45, 90%, 60%)",
+                "textDecorationThickness": "2px"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/box-3-line.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "textDecorationLine": "underline",
-            "textDecorationColor": "hsl(45, 90%, 60%)",
-            "textDecorationThickness": "2px"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:5rUMpJkMbkXhZeJH": {
         "name": "person",
         "group": "entities",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "textDecorationLine": "underline",
+                "textDecorationColor": "hsl(358, 83%, 68%)",
+                "textDecorationThickness": "2px"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/user-line.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "textDecorationLine": "underline",
-            "textDecorationColor": "hsl(358, 83%, 68%)",
-            "textDecorationThickness": "2px"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:bjSIT3lObLi19DOR": {
         "name": "event",
         "group": "entities",
-        "controls": {},
-        "editing": {
-          "extent": "range",
-          "representation": "inline"
+        "editors": {
+          "text": {
+            "extent": "range",
+            "appearance": {
+              "highlight": {
+                "kind": "style",
+                "textDecorationLine": "underline",
+                "textDecorationColor": "hsl(134, 61%, 41%)",
+                "textDecorationThickness": "2px"
+              }
+            }
+          }
         },
         "appearance": {
           "icon": {
             "kind": "url",
             "url": "https://raw.githubusercontent.com/THM-Graphs/ATAG-Editor-Guidlines/refs/heads/main/icons/calendar-event-line.svg"
-          },
-          "highlight": {
-            "kind": "properties",
-            "textDecorationLine": "underline",
-            "textDecorationColor": "hsl(134, 61%, 41%)",
-            "textDecorationThickness": "2px"
           }
         }
       },
       "29mWGFQ2QLcOI3RO:GYPNWmDFWe6uhoKU": {
         "name": "ri:externalLink",
-        "group": "none",
-        "controls": {},
-        "editing": {
-          "extent": "range"
+        "editors": {
+          "text": {
+            "extent": "range"
+          }
         }
       }
     }
@@ -6008,28 +6007,23 @@
       "mappings": [
         {
           "native": "paragraph",
-          "annotation": "29mWGFQ2QLcOI3RO:0YTNxG0Xl36FoKqN",
-          "type": "p"
-        },
-        {
-          "native": "heading",
-          "annotation": "29mWGFQ2QLcOI3RO:UltuQiFE0pDzZgU1",
-          "type": "head"
+          "shape": "29mWGFQ2QLcOI3RO:0YTNxG0Xl36FoKqN",
+          "name": "p"
         },
         {
           "native": "hardBreak",
-          "annotation": "29mWGFQ2QLcOI3RO:Almjz9DastabkbUz",
-          "type": "lb"
+          "shape": "29mWGFQ2QLcOI3RO:Almjz9DastabkbUz",
+          "name": "lb"
         },
         {
           "native": "table",
-          "annotation": "29mWGFQ2QLcOI3RO:UrSRZWXw3TCAzhWZ",
-          "type": "table"
+          "shape": "29mWGFQ2QLcOI3RO:UrSRZWXw3TCAzhWZ",
+          "name": "table"
         },
         {
           "native": "tableRow",
-          "annotation": "29mWGFQ2QLcOI3RO:TYKeaAs4f3zPpov4",
-          "type": "row",
+          "shape": "29mWGFQ2QLcOI3RO:TYKeaAs4f3zPpov4",
+          "name": "row",
           "attributes": {
             "colspan": "29mWGFQ2QLcOI3RO:TTPPGBlfa9UjI9qt",
             "rowspan": "29mWGFQ2QLcOI3RO:rblB3GG3BgBIaZBz",
@@ -6038,8 +6032,8 @@
         },
         {
           "native": "tableCell",
-          "annotation": "29mWGFQ2QLcOI3RO:sM9tyv3mq2Ih0j4K",
-          "type": "cell",
+          "shape": "29mWGFQ2QLcOI3RO:sM9tyv3mq2Ih0j4K",
+          "name": "cell",
           "attributes": {
             "colspan": "29mWGFQ2QLcOI3RO:0JqQj1nKEudOqmHs",
             "rowspan": "29mWGFQ2QLcOI3RO:4EDgbqcqxJ7Opqg4",
@@ -6048,13 +6042,13 @@
         },
         {
           "native": "bulletList",
-          "annotation": "29mWGFQ2QLcOI3RO:HUftS1DMcHecxa8T",
-          "type": "list"
+          "shape": "29mWGFQ2QLcOI3RO:HUftS1DMcHecxa8T",
+          "name": "list"
         },
         {
           "native": "listItem",
-          "annotation": "29mWGFQ2QLcOI3RO:Up9EkRVUkNjYTcWE",
-          "type": "item"
+          "shape": "29mWGFQ2QLcOI3RO:Up9EkRVUkNjYTcWE",
+          "name": "item"
         }
       ]
     }
