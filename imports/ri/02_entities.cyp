@@ -291,7 +291,7 @@ CALL (
   MATCH (r:Regesta)
   USING INDEX r:Regesta(regestaNumber, identifier)
   WHERE r.regestaNumber IN numberVariants
-    AND r.identifier STARTS WITH 'RI VI,'
+    AND r.identifier STARTS WITH 'RI VI,4,'
 
   WITH
     i, r, entityId, rawNumber,
