@@ -160,7 +160,12 @@ CALL (line, uuidQuery) {
       WHEN
         line.`footnotes` IS NOT NULL
         THEN {l: 'footnotes', lbl: ['Footnotes'], t: line.`footnotes`}
-    END AS d18
+    END AS d18,
+    CASE
+      WHEN
+        line.`externalLinks` IS NOT NULL
+        THEN {l: 'externalLinks', lbl: ['ExternalLinks'], t: line.`externalLinks`}
+    END AS d19
 
   WITH
     r,
@@ -185,7 +190,8 @@ CALL (line, uuidQuery) {
         d15,
         d16,
         d17,
-        d18
+        d18,
+        d19
       ]
       WHERE x IS NOT NULL
     ] AS defs
@@ -200,47 +206,93 @@ CALL (line, uuidQuery) {
     WITH c, def
     SET c: $ (def.lbl)
 
+    // alle div tags löschen
+    WITH
+    c,
+    apoc.text.replace(def.t, '</?div>', '') AS text
+
+    // alle summary tags löschen
+    WITH
+    c,
+    apoc.text.replace(text, '</?summary>', '') AS text
+
+    // alle zusatz tags löschen
+    WITH
+    c,
+    apoc.text.replace(text, '</?zusatz>', '') AS text
+
+    // alle i tags in em tags umwandeln
+    WITH
+    c,
+    apoc.text.replace(text, '<(/?)i>', '<$1em>') AS text
+
+    // alle kursiv tags in em tags umwandeln
+    WITH
+    c,
+    apoc.text.replace(text, '<(/?)kursiv>', '<$1em>') AS text
+
+    // alle name.zeuge tags in span tags umwandeln
+    WITH
+    c,
+    apoc.text.replace(text, '(?s)<name type=\'zeugen\'>(.*?)</name>', '<span class="witnesses">$1</span>') AS text
+
+    // alle name.kanzler tags in span tags umwandeln
+    WITH
+    c,
+    apoc.text.replace(text, '(?s)<name type=\'kanzler\'>(.*?)</name>', '<span class="chancellor">$1</span>') AS text
+
+    // alle print tags in prints tags umwandeln
+    WITH
+    c,
+    apoc.text.replace(text, '(?s)<p class=\'print\'>(.*?)</p>', '<p class=\'prints\'>$1</p>') AS text
+
+    // alle falsch formatierten <spanclass='smallcaps'> tags reparieren
+    WITH
+    c,
+    apoc.text.replace(text, '<spanclass=\'smallcaps\'>', '<span class=\'smallcaps\'>') AS text
+
+
     // hochgestellte zeichen umklammern
     WITH
       c,
-      apoc.text.replace(def.t, '<sup>(.*?)</sup>', '<sup>[$1]</sup>') AS textWithSuperscript
+      apoc.text.replace(text, '<sup>(.*?)</sup>', '<sup>[$1]</sup>') AS text
 
     // Nach jedem Listenelement einen Zeilenumbruch einfügen
     WITH
       c,
-      apoc.text.replace(textWithSuperscript, '</li>', '</li>\n') AS formatedListsText
+      apoc.text.replace(text, '</li>', '</li>\n') AS text
 
     // html Kommentare entfernen
     WITH
       c,
-      apoc.text.replace(formatedListsText, '(?s)<!--.*?(-->|$)', '') AS rmHtmlCommentText
+      apoc.text.replace(text, '(?s)<!--.*?(-->|$)', '') AS text
 
     // kaputte span elemente entfernen
     WITH
       c,
-      apoc.text.replace(rmHtmlCommentText, '</</span>', '</span>') AS rmBrokenSpanText
+      apoc.text.replace(text, '</</span>', '</span>') AS text
 
     // link tags zu gültigem (custom) html formatierem
     WITH
       c,
-      apoc.text.replace(rmBrokenSpanText, '<link\\s+([^>]+)>', '<a href="$1">') AS cleanLinkTags
+      apoc.text.replace(text, '<link\\s+([^>]+)>', '<a href="$1">') AS text
 
     // format some text that disturbes the html parser
     WITH
       c,
       apoc.text.replace(
-        cleanLinkTags,
+        text,
         '(?i)<(?!(?:br|hr|img|input|meta|p|area|base|col|embed|source|track|wbr|em|sup|ol|li|e|nz|a|link|p n=\'ueberlieferung\|span class=\'smallcaps\'|span class=\'smallcaps\')(?=[\\s/>]))(([\\p{L}][\\w:-]*)(?=[\\s/>])[^<>]*)>(?![\\s\\S]*?</\\2\\s*>)',
         '&lt;$1&gt;'
-      ) AS cleanHTML
+      ) AS text
 
     // Weg mit den alleine stehenden "<"
-    WITH c, apoc.text.replace(cleanHTML, '<(?![^<>]*>)', '&lt;') AS cleanHTML
+    WITH c, apoc.text.replace(text, '<(?![^<>]*>)', '&lt;') AS text
 
     // Weg mit allen "<" und ">" die wahrscheinlich nur text beinhalten
     WITH
       c,
-      apoc.text.replace(cleanHTML, '<(?!link|a|xref)([^<>]{80,})>', '&lt;') AS text
+      apoc.text.replace(text, '<(?!link|a|xref)([^<>]{80,})>', '&lt;') AS text
 
     SET c.text = text
 
@@ -348,6 +400,11 @@ CALL (reg) {
     ON CREATE SET ref :RegestaAnnotation, ref.url_title = link[2]
 
   MERGE (reg)-[:HAS_ANNOTATION]->(ref)
+} IN TRANSACTIONS OF 1000 ROWS;
+
+MATCH (reg:Regesta)
+CALL (reg) {
+  REMOVE reg.externalLinks
 } IN TRANSACTIONS OF 1000 ROWS;
 
 MATCH (reg:Regesta)
