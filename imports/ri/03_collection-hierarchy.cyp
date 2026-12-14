@@ -502,6 +502,141 @@ MERGE (c1:Collection {type: "department", label: department})
 MERGE (c2:Collection {type: "volume", label: volume})-[:PART_OF]->(c1)
 MERGE (r)-[:PART_OF]->(c2);
 
+// [RIplus] Sammlung Heinrich III. (1039–1056)
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "[RIplus] Regg. Heinrich III. "
+WITH
+  r,
+  "[RIplus] Sammlung Heinrich III. (1039–1056)" AS department,
+  "Diplomata | Work-in-progress" AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// [RIplus] Sammlung Heinrich V. (1106-1125)
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "[RIplus] Regg. Heinrich V. "
+WITH
+  r,
+  "[RIplus] Sammlung Heinrich V. (1106-1125)" AS department,
+  "Diplomata | Work-in-progress" AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// [RIplus] Sammlung Karl IV. (1346-1378)
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "[RIplus] Regg. Karl IV. "
+WITH
+  r,
+  "[RIplus] Sammlung Karl IV. (1346-1378)" AS department,
+  "Diplomata | Work-in-progress" AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// [RIplus] Sammlung Wenzel (1376–1400)
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "[RIplus] Regg. Wenzel"
+WITH
+  r,
+  "[RIplus] Sammlung Wenzel (1376–1400)" AS department,
+  CASE
+    WHEN
+      identifier STARTS WITH "[RIplus] Regg. Wenzel, Reichssachen "
+      THEN "Reichssachen - Nachlass Hanisch"
+    WHEN
+      identifier STARTS WITH "[RIplus] Regg. Wenzel ["
+      THEN "Urkunden - Nachlass Hanisch"
+    WHEN
+      identifier STARTS WITH "[RIplus] Regg. Wenzel, Baden-Württemberg "
+      THEN "Baden-Württemberg (1369-1379)"
+    ELSE "Wenzel"
+  END AS volume
+
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// RIplus Managing Maximilian (1493-1519)
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "RIplus Managing Maximilian"
+WITH
+  r,
+  "RIplus Managing Maximilian (1493-1519)" AS department,
+  "Managing Maximilian" AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// RIplus Urkundenregesten Königs- und Hofgericht
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "RIplus URH"
+WITH
+  r,
+  "RIplus Urkundenregesten Königs- und Hofgericht" AS department,
+  CASE
+    WHEN identifier STARTS WITH "RIplus URH 1 "
+      THEN "1 - Die Zeit von Konrad I. bis Heinrich VI. (911-1197)"
+    WHEN identifier STARTS WITH "RIplus URH 2 "
+      THEN "2 - Die Zeit von Philipp von Schwaben bis Richard von Cornwall (1198-1272)"
+    WHEN identifier STARTS WITH "RIplus URH 3 "
+      THEN "3 - Die Zeit Rudolfs von Habsburg (1273-1291)"
+    WHEN identifier STARTS WITH "RIplus URH 4 "
+      THEN "4 - Die Zeit von Adolf von Nassau bis Heinrich von Luxemburg (1292-1313)"
+    WHEN identifier STARTS WITH "RIplus URH 5 "
+      THEN "5 - Die Zeit Ludwigs des Bayern und Friedrichs des Schönen (1314-1347)"
+    WHEN identifier STARTS WITH "RIplus URH 6 "
+      THEN "6 - Die Zeit Karls IV. (1348-1355 März)"
+    WHEN identifier STARTS WITH "RIplus URH 7 "
+      THEN "7 - Die Zeit Karls IV. (1355 April - 1359)"
+    WHEN identifier STARTS WITH "RIplus URH 8 "
+      THEN "8 - Die Zeit Karls IV. (1360-1364)"
+    WHEN identifier STARTS WITH "RIplus URH 9 "
+      THEN "9 - Die Zeit Karls IV. (1365-1371)"
+    WHEN identifier STARTS WITH "RIplus URH 10 "
+      THEN "10 - Die Zeit Karls IV. (1372-1378)"
+    WHEN identifier STARTS WITH "RIplus URH 11 "
+      THEN "11 - Die Zeit Wenzels (1376-1387)"
+    WHEN identifier STARTS WITH "RIplus URH 12 "
+      THEN "12 - Die Zeit Wenzels (1388-1392)"
+    WHEN identifier STARTS WITH "RIplus URH 13 "
+      THEN "13 - Die Zeit Wenzels (1393-1396)"
+    WHEN identifier STARTS WITH "RIplus URH 14 "
+      THEN "14 - Die Zeit Wenzels (1397-1400)"
+    WHEN identifier STARTS WITH "RIplus URH 15 "
+      THEN "15 - Die Zeit Ruprechts (1400-1403)"
+    WHEN identifier STARTS WITH "RIplus URH 16 "
+      THEN "16 - Die Zeit Ruprechts (1404-1406)"
+    WHEN identifier STARTS WITH "RIplus URH 17 "
+      THEN "17 - Die Zeit Ruprechts (1407-1410)"
+    ELSE "Urkundenregesten Königs- und Hofgericht"
+  END AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+
+
+
 // Collections uuids geben
 MATCH (n:Collection)
 WHERE n.uuid IS NULL
