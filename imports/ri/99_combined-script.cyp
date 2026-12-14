@@ -363,7 +363,7 @@ CALL (line, uuidQuery) {
     CASE
       WHEN
         line.`verso_note` IS NOT NULL
-        THEN {l: 'versoNote', lbl: ['VersoNote'], t: line.`verso_note`}
+        THEN {l: 'chanceryNotation', lbl: ['ChanceryNotation'], t: line.`verso_note`}
     END AS d6,
     CASE
       WHEN
