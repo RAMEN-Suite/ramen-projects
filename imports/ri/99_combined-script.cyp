@@ -825,7 +825,9 @@ MATCH (l:Annotation {type: 'a'})
 WHERE
   l.`attribute:href` STARTS WITH "http:" OR
   l.`attribute:href` STARTS WITH "https:"
-SET l.uri = l.`attribute:href`;
+CALL (l) {
+  SET l.uri = l.`attribute:href`
+} IN TRANSACTIONS OF 1000 ROWS;
 
 
 // [STEP 001] RI-Ausstellungsorte-geo erstellen
