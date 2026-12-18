@@ -4,8 +4,8 @@ on:
   push:
     branches: [main, dev]
     paths:
-      - 'projects/**'
-      - '.github/workflows/deploy.yml'
+      - "projects/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
       environment:
@@ -15,7 +15,7 @@ on:
       project:
         description: On dev, lock this project for the environment first, or keep the locked one
         type: choice
-        options: [locked, abbw, sbwi, ri]
+        options: [locked, abbw, sbwi, ri, hvb]
         default: locked
 
 concurrency:
