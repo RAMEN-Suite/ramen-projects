@@ -1923,7 +1923,7 @@ WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "[Regesta Habsburgica 3]"
 WITH
   r,
-  "Regesta Habsburgica 3" AS department,
+  "Regesta Habsburgica 3 (1314-1330)" AS department,
   CASE
     WHEN
       identifier STARTS WITH "[Regesta Habsburgica 3]"
@@ -1948,7 +1948,7 @@ WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "[RI VII]"
 WITH
   r,
-  "RI07" AS department,
+  "RI07 - Ludwig der Bayer (1314-1347)" AS department,
   split(split(identifier, ' n. ')[0], ' H. ')[1] AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
@@ -1968,7 +1968,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "RI VIII"
-WITH r, "RI08" AS department, "1" AS volume
+WITH r, "RI08 - Karl IV. (1346-1378)" AS department, "1" AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -1986,7 +1986,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "[Regg. Pfalzgrafen 2]"
-WITH r, "Pfalzgrafen 2" AS department, "1" AS volume
+WITH r, "Pfalzgrafen 2 (1400-1410)" AS department, "1" AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -2005,7 +2005,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "RI XI,"
-WITH r, "RI11" AS department, "1" AS volume
+WITH r, "RI11 - Sigmund (1410-1437)" AS department, "1" AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -2023,7 +2023,7 @@ WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "RI XI Neubearb"
 WITH
   r,
-  "RI11" AS department,
+  "RI11 - Sigmund (1410-1437)" AS department,
   split(split(identifier, ' n. ')[0], 'RI XI ')[1] AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
@@ -2041,7 +2041,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "RI XII "
-WITH r, "RI12" AS department, "1" AS volume
+WITH r, "RI12 - Albrecht II. (1438-1439)" AS department, "1" AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -2060,7 +2060,7 @@ WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "[RI XIII] "
 WITH
   r,
-  "RI13" AS department,
+  "RI13 - Friedrich III. (1440-1493)" AS department,
   CASE
     WHEN
       identifier STARTS WITH "[RI XIII] H."
@@ -2081,7 +2081,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "Chmel"
-WITH r, "RI13" AS department, "Chmel" AS volume
+WITH r, "RI13 - Friedrich III. (1440-1493)" AS department, "Chmel" AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -2098,7 +2098,7 @@ MERGE (r)-[:PART_OF]->(c2);
 MATCH (r:Regesta)
 WITH r, r.identifier AS identifier
 WHERE identifier STARTS WITH "RI XIV,"
-WITH r, "RI14" AS department, "Maximilian I." AS volume
+WITH r, "RI14 - Maximilian I. (1486/1493-1519)" AS department, "Maximilian I." AS volume
 SET r.department = department
 SET r.volume = coalesce(r.volume, [])
 SET
@@ -2237,6 +2237,20 @@ WITH
       THEN "17 - Die Zeit Ruprechts (1407-1410)"
     ELSE "Urkundenregesten Königs- und Hofgericht"
   END AS volume
+SET r.department = department
+SET r.volume = [volume]
+MERGE (c1:Collection:Department {type: "department", label: department})
+MERGE (c2:Collection:Volume {type: "volume", label: volume})-[:PART_OF]->(c1)
+MERGE (r)-[:PART_OF]->(c2);
+
+// RIplus Regesta Reginarum
+MATCH (r:Regesta)
+WITH r, r.identifier AS identifier
+WHERE identifier STARTS WITH "RIplus Herrscherinnen Haus Luxemburg"
+WITH
+  r,
+  "RIplus Regesta Reginarum" AS department,
+  "Herrscherinnen Haus Luxemburg - (1292-1442)" AS volume
 SET r.department = department
 SET r.volume = [volume]
 MERGE (c1:Collection:Department {type: "department", label: department})
@@ -2403,14 +2417,14 @@ WITH [
   'RI04 - Lothar III. und ältere Staufer (1125-1197)',
   'RI05 - Jüngere Staufer (1198-1272)',
   'RI06 - Rudolf I. - Heinrich VII. (1273-1313)',
-  'Regesta Habsburgica 3',
-  'RI07',
-  'RI08',
-  'Pfalzgrafen 2',
-  'RI11',
-  'RI12',
-  'RI13',
-  'RI14'
+  'Regesta Habsburgica 3 (1314-1330)',
+  'RI07 - Ludwig der Bayer (1314-1347)',
+  'RI08 - Karl IV. (1346-1378)',
+  'Pfalzgrafen 2 (1400-1410)',
+  'RI11 - Sigmund (1410-1437)',
+  'RI12 - Albrecht II. (1438-1439)',
+  'RI13 - Friedrich III. (1440-1493)',
+  'RI14 - Maximilian I. (1486/1493-1519)'
 ] AS departmentLabels
 UNWIND range(0, size(departmentLabels) - 2) AS i
 
