@@ -669,7 +669,7 @@
       {
         "kind": "Node",
         "id": "3EwuH7Hu6N1XRyc6",
-        "name": "Date",
+        "name": "DateLine",
         "superTypes": ["lW611f30a2ky4276g3l8N:Z4kq1M8sV0bN2xR7pT6u"],
         "attributes": [
           {
@@ -5628,7 +5628,7 @@
         "medium": "text"
       },
       "29mWGFQ2QLcOI3RO:3EwuH7Hu6N1XRyc6": {
-        "name": "Date",
+        "name": "DateLine",
         "medium": "text"
       },
       "29mWGFQ2QLcOI3RO:Zr222NuEGxYJQ0IT": {
@@ -6009,6 +6009,11 @@
           "native": "paragraph",
           "shape": "29mWGFQ2QLcOI3RO:0YTNxG0Xl36FoKqN",
           "name": "p"
+        },
+        {
+          "native": "heading",
+          "shape": "29mWGFQ2QLcOI3RO:UltuQiFE0pDzZgU1",
+          "name": "head"
         },
         {
           "native": "hardBreak",
